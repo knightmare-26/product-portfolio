@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGNAL · Stopping information loss in distributed teams — Elijah D'Souza</title>
+  <meta name="description" content="A proposed, not-yet-tested framework for global teams where async handoffs stall work: a ticket-quality gate paired with AI-assisted documentation, with targets and a plan to test it." />
+  <link rel="canonical" href="https://knightmare-26.github.io/product-portfolio/case-study-3.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Elijah D'Souza — Product" />
+  <meta property="og:title" content="SIGNAL · Stopping information loss in distributed teams — Elijah D'Souza" />
+  <meta property="og:description" content="A proposed, not-yet-tested framework for global teams where async handoffs stall work: a ticket-quality gate paired with AI-assisted documentation, with targets and a plan to test it." />
+  <meta property="og:url" content="https://knightmare-26.github.io/product-portfolio/case-study-3.html" />
+  <meta property="og:image" content="https://knightmare-26.github.io/product-portfolio/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Elijah D'Souza — product case studies and AI teardowns" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230ea5e9'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' fill='%23ffffff' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E" />
+  <script>try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="./styles.css?v=20261218a" />
+</head>
+<body class="cs-page t-signal">
+  <a class="skip" href="#cs">Skip to case study</a>
+
+  <header class="s-head s-head--page">
+    <a class="s-mark" href="./index.html">Elijah <b>D'Souza</b><small>Product portfolio</small></a>
+    <div class="s-head__end">
+      <nav class="s-links" aria-label="Primary">
+        <a href="./spotify-nearby-prototype.html">Prototype</a>
+        <a href="./index.html#case-studies">Work</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-theme-toggle>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="s-cta" href="./index.html#contact">Get in touch</a>
+    </div>
+    <span class="read-bar" aria-hidden="true"><span></span></span>
+  </header>
+
+  <main id="cs">
+    <section class="wrap cs-hero">
+      <a class="cs-back" href="./index.html#case-studies">← All work</a>
+      <p class="eyebrow cs-hero__eyebrow">Independent study · Hypothesis</p>
+      <h1>SIGNAL: stopping information loss in distributed teams</h1>
+      <p class="lead">A proposed framework for teams spread across Asia, North America and Europe, where async handoffs stall work. SIGNAL pairs a ticket-quality gate with AI-assisted documentation. It hasn't been tested yet; this page sets out the hypothesis, the targets and how I'd test it.</p>
+    </section>
+
+    <section class="wrap section">
+      <div class="cs-layout">
+
+        <dl class="cs-meta">
+          <div><dt>Type</dt><dd>Independent study</dd></div>
+          <div><dt>Status</dt><dd>Hypothesis, not yet tested</dd></div>
+          <div><dt>Teams</dt><dd>Global: Asia, North America, Europe</dd></div>
+          <div><dt>Tools</dt><dd>Jira, Power BI, Claude / ChatGPT</dd></div>
+        </dl>
+
+        <div class="cs-body">
+          <blockquote>This is a proposal, not a write-up of results. The numbers below are targets and guardrails I'd set for a pilot, not outcomes.</blockquote>
+
+          <div class="metric-band">
+            <div><b>≥40%</b><span>target: fewer clarification requests</span></div>
+            <div><b>85%</b><span>target: gate compliance by sprint 3</span></div>
+            <div><b>&lt;10 min</b><span>guardrail: overhead per ticket</span></div>
+            <div><b>2</b><span>sprint pilot before any rollout</span></div>
+          </div>
+
+          <h2>The problem: async handoffs bleed velocity</h2>
+          <p>Picture engineering delivery across three regions: Asia, North America and Europe. There is no working hour all three share, so context can't be clarified live. A ticket written in one region gets picked up in another without enough information to start.</p>
+          <p>When that happens, an engineer asks a question and waits. With the time-zone gap, one round of back-and-forth can cost a full working day before any code is written. Multiply that across a sprint and velocity drops for reasons that have nothing to do with how hard the product is.</p>
+
+          <div class="callout">
+            <p><strong>The signal I'd look for first:</strong> how often the first comment on a ticket is some form of "can you clarify X before I start?", and how long development waits for the answer. That number is the baseline everything else is measured against.</p>
+          </div>
+
+          <h3>Likely root causes, to validate</h3>
+          <p>These are my starting assumptions. I'd confirm or discard them through engineer interviews and a look back at past retros and Jira threads before designing anything.</p>
+          <ul>
+            <li>Tickets are written informally, with no acceptance criteria and unclear scope.</li>
+            <li>Nothing checks a ticket before it enters "Ready for Dev" in Jira.</li>
+            <li>Engineers start work anyway in good faith, which leads to rework.</li>
+            <li>There's no single source of truth: context lives in Slack threads and people's memory.</li>
+            <li>Nobody clearly owns a ticket's completeness.</li>
+          </ul>
+
+          <h2>Defining success first</h2>
+          <p>Before choosing a solution, I'd set out what good looks like, and what I wouldn't trade away to get there.</p>
+          <ul>
+            <li><strong>North star:</strong> engineering clarification requests per sprint, target down at least 40%.</li>
+            <li><strong>Leading indicator:</strong> share of tickets with acceptance criteria before dev assignment.</li>
+            <li><strong>Leading indicator:</strong> gate compliance, the share of tickets passing the quality check before "Ready for Dev".</li>
+            <li><strong>Guardrail:</strong> ticket-writing overhead must stay under 10 extra minutes.</li>
+            <li><strong>Guardrail:</strong> it must feel low-friction to the team, not bureaucratic.</li>
+          </ul>
+
+          <h2>Three options, one recommendation</h2>
+          <p>I weighed three directions against clarification lag, team overhead, sustainability, and fit with how teams already work.</p>
+          <div class="cs-table-wrap">
+            <table class="cs-table cs-table--plain cs-table--options">
+              <thead><tr><th scope="col">Option</th><th scope="col">Approach</th><th scope="col">Trade-off</th><th scope="col">Verdict</th></tr></thead>
+              <tbody>
+                <tr><td>A</td><td>A sync standup in a window shared by all three regions</td><td>High calendar cost; pushes at least one region outside working hours; not sustainable</td><td>Rejected</td></tr>
+                <tr><td>B</td><td>A mandatory Jira ticket template</td><td>People fill templates mechanically; nothing enforces quality</td><td>Fold into C</td></tr>
+                <tr class="is-chosen"><td>C</td><td>SIGNAL: a gate protocol plus AI-assisted documentation</td><td>Best expected impact for the effort; fits the existing Jira workflow; AI takes the effort out of writing context</td><td><strong>Recommended</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The core bet: templates and guidelines tend to fail because <strong>the effort is left to the person writing</strong>. Pairing a gate checklist with LLM-assisted context should remove the activation energy that makes people skip completeness.</p>
+
+          <h2>The SIGNAL framework</h2>
+          <p>Six principles for ticket quality in a distributed team. Each letter maps to a concrete requirement a ticket must meet before it enters "Ready for Dev".</p>
+          <div class="signal-grid">
+            <div><b>S</b><strong>Single source of truth</strong><span>Decisions, context and acceptance criteria live in the Jira ticket, not in Slack threads or hallway conversations.</span></div>
+            <div><b>I</b><strong>Intelligence automates documentation</strong><span>An LLM-assisted template fills context fields from a brief input, lowering the effort it takes to be complete.</span></div>
+            <div><b>G</b><strong>Gate tickets before dev starts</strong><span>A six-item checklist is cleared before any ticket moves to "Ready for Dev". The PM owns the gate.</span></div>
+            <div><b>N</b><strong>No waiting async</strong><span>A ticket must be complete enough to start without a live conversation. If it isn't, it goes back to its author, not into a queue.</span></div>
+            <div><b>A</b><strong>Accountability per decision</strong><span>Every ticket has a named owner for completeness, and decisions are attributed. No anonymous requirements.</span></div>
+            <div><b>L</b><strong>Live progress visibility</strong><span>A Power BI dashboard tracks gate compliance, clarification frequency and sprint velocity for leadership.</span></div>
+          </div>
+
+          <h3>The gate checklist</h3>
+          <p>Six criteria, checked before "Ready for Dev":</p>
+          <ul>
+            <li><strong>Problem statement:</strong> what user or business problem does this solve?</li>
+            <li><strong>Acceptance criteria:</strong> what does done look like, testably and unambiguously?</li>
+            <li><strong>Scope boundaries:</strong> what is explicitly out of scope?</li>
+            <li><strong>Edge cases:</strong> at least two documented.</li>
+            <li><strong>Dependencies:</strong> external dependencies and blockers called out.</li>
+            <li><strong>Accountability:</strong> the named author confirmed as the clarification contact.</li>
+          </ul>
+
+          <h2>How I'd test it</h2>
+          <p>Process changes fail when they read as overhead handed down from above, so the test is designed to feel engineer-led from the start.</p>
+          <ol>
+            <li><strong>Baseline first.</strong> Measure clarification frequency and wait time for two sprints before changing anything, so any effect can be seen clearly against it.</li>
+            <li><strong>Buy-in through a retro.</strong> Bring the baseline to a retrospective and let engineers name the pain themselves, so the framework answers their request instead of arriving as a mandate.</li>
+            <li><strong>Small pilot.</strong> One team, two sprints, with a rollback clause if overhead passes 10 minutes per ticket.</li>
+            <li><strong>Dashboard.</strong> Track gate compliance and clarification frequency live in Power BI, so progress is visible without separate reporting.</li>
+            <li><strong>LLM-assist onboarding.</strong> A 30-minute session showing how to pre-fill ticket context with Claude or ChatGPT, to remove the friction I expect to matter most.</li>
+          </ol>
+
+          <h2>Hypotheses and pass criteria</h2>
+          <div class="cs-table-wrap">
+            <table class="cs-table cs-table--plain">
+              <thead><tr><th scope="col">Hypothesis</th><th scope="col">Passes if</th></tr></thead>
+              <tbody>
+                <tr><td>Gating cuts clarification lag</td><td>Clarification requests per sprint fall at least 40% against the baseline</td></tr>
+                <tr><td>The gate sticks</td><td>85% of tickets pass the checklist by the third sprint</td></tr>
+                <tr><td>AI prefill keeps it cheap</td><td>Added overhead stays under 10 minutes per ticket, as engineers report it</td></tr>
+                <tr><td>The team wants to keep it</td><td>The pilot team chooses to continue after it ends</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <p><strong>What would prove me wrong:</strong> if clarification requests barely move while compliance is high, the checklist is asking the wrong questions. If compliance stays low even with AI prefill, effort was never the real barrier, and the problem is ownership or incentives instead.</p>
+          </div>
+
+          <h2>Risks and open questions</h2>
+          <ul>
+            <li><strong>Box-ticking:</strong> people may clear the gate mechanically, the same way templates fail. The PM review has to check substance, not just presence.</li>
+            <li><strong>AI-generated filler:</strong> LLM prefill could produce plausible but wrong context. Authors must still own and edit what it writes.</li>
+            <li><strong>Bottleneck:</strong> if the PM owns every gate, the PM becomes the new wait. That may need delegation once the habit forms.</li>
+            <li><strong>Measurement:</strong> "clarification request" needs a clear, consistent definition before the baseline, or the numbers won't compare.</li>
+          </ul>
+
+          <h2>The thinking behind it</h2>
+          <p>The hardest part of a process change usually isn't the logic, it's the activation energy. The best spec fails if it adds perceived overhead, so SIGNAL is designed for adoption first and correctness second. The AI assist isn't meant to be technically impressive; it's meant to be psychologically right.</p>
+
+          <h2>Skills it shows</h2>
+          <p class="cs-tags">Problem framing · Hypothesis and experiment design · Metric design with guardrails · Option evaluation and trade-offs · Change management · Applied generative AI in workflows</p>
+
+          <div class="cs-next">
+            <a href="./shif1-up.html">Shif1 UP · F1 predictions →</a>
+            <a href="./index.html#contact">Get in touch →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <span>© <span data-year></span> Elijah D'Souza</span>
+    <span><a class="foot__link" href="./index.html">Back to home</a></span>
+  </footer>
+
+  <script src="./main.js?v=20261019a"></script>
+</body>
+</html>
